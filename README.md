@@ -8,30 +8,43 @@
 
 MasonCompass is a web application designed to help George Mason University students discover and organize internships, research opportunities, and scholarships in one centralized platform.
 
-Our team developed a working prototype that allows students to manage their profiles, receive personalized recommendations, search for opportunities, view opportunity details, and save opportunities for later.
+Our team developed a working prototype that allows students to manage their profiles, receive personalized recommendations, search for opportunities, view opportunity details, and save opportunities for later. Students can also use Patriot AI to ask questions about recommended opportunities based on their profile.
 
 The current application uses a demonstration student and sample opportunity listings.
 
 ## Implemented Features
 
 ### 1. Student Profile
+
 Students can view, edit, and save information such as their major, skills, interests, and career goals. Profile changes are saved in the database.
 
-### 2. Personalized Recommendations
+### 2. Personalized Recommendations and Patriot AI
+
 The system recommends opportunities based on information stored in the student's profile. The backend uses rule-based matching to rank opportunities by relevance.
 
+Students can request additional assistance by selecting the Ask Patriot AI button on a recommended opportunity. The feature supports three questions:
+
+- Why was this opportunity recommended to me?
+- What skills or qualifications am I missing?
+- How should I prepare to apply?
+
+The backend retrieves the relevant student profile and opportunity information from the database and sends it to Patriot AI. The response is displayed in a pop-up without requiring the student to leave the recommendations page.
+
 ### 3. Opportunity Search and Filtering
+
 Students can browse opportunities and filter results by keyword, category, major, and location.
 
 ### 4. Opportunity Details
+
 Students can open an opportunity to view its description, requirements, organization, location, and other available details.
 
 ### 5. Saved Opportunities
+
 Students can bookmark opportunities, access their saved list, and remove bookmarks. Saved opportunities remain stored after refreshing the page.
 
 ## System Architecture
 
-MasonCompass follows a layered software architecture that separates the user interface, business logic, and database operations.
+MasonCompass follows a layered software architecture that separates the user interface, business logic, database operations, and external API communication.
 
 | Layer | Technology |
 |---|---|
@@ -39,10 +52,13 @@ MasonCompass follows a layered software architecture that separates the user int
 | Backend | Python, FastAPI |
 | Database | SQLite, SQLAlchemy |
 | Business Logic | Python services |
+| AI Integration | Patriot AI, Azure OpenAI API |
 | Version Control | Git and GitHub |
 | Project Management | GitHub Issues and GitHub Projects |
 
 The current MVP uses SQLite as its default local database. PostgreSQL is supported through optional configuration but was not part of the verified local testing.
+
+Patriot AI requests are handled through the backend. API credentials are stored in a local environment file and are not included in the repository.
 
 ## Development and Testing
 
@@ -58,13 +74,67 @@ During Deliverable 4, the following tests and checks were completed:
 - Opportunity Details retrieved information through the backend.
 - Saved Opportunities supported bookmarking, retrieving, and removing saved items.
 
-These results describe the Deliverable 4 testing. The final implementation should be tested again before the Deliverable 5 presentation.
+During Deliverable 5, Personalized Recommendations was extended to include Patriot AI assistance.
+
+Additional implementation and testing included:
+
+- Five additional backend unit tests for Patriot AI.
+- Verification of student profile and opportunity context retrieval.
+- Validation of supported questions.
+- API error handling.
+- Successful retrieval and display of a live Patriot AI response.
+- Improvements to the AI pop-up layout, spacing, navigation, and accessibility.
+
+Further regression testing is needed to verify the final integrated application.
 
 ## How to Run MasonCompass
 
 Detailed installation, setup, testing, and API instructions are available in the [Backend README](backend/README.md).
 
 The backend runs locally using FastAPI, while the React frontend runs through Vite.
+
+### Backend
+
+From the project directory:
+
+```bash
+cd backend
+python -m venv .venv
+```
+
+Activate the virtual environment and install the required dependencies:
+
+```bash
+pip install -r requirements.txt
+```
+
+Create a local `.env` file using the configuration provided in `backend/.env.example`. A valid Patriot AI API project and API key are required to use the AI assistance feature.
+
+Start the backend:
+
+```bash
+python -m uvicorn main:app --reload --port 8000 --env-file .env
+```
+
+### Frontend
+
+Open a separate terminal from the project directory:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:5173 in a browser.
+
+### Testing
+
+Backend tests can be run from the backend directory:
+
+```bash
+python -m unittest discover -v
+```
 
 ## Design Documentation
 
@@ -87,7 +157,7 @@ The team used GitHub for version control, documentation, issue tracking, and coo
 | Team Member | Main Implementation Contributions |
 |---|---|
 | Ridha Mahmood | Student Profile, backend and database integration, frontend integration, testing |
-| Sanaa Karkera | Personalized Recommendations, backend and database collaboration, project coordination |
+| Sanaa Karkera | Personalized Recommendations, Patriot AI integration, backend and database collaboration, project coordination |
 | Sadia Rahman Mou | Opportunity Search and Filtering |
 | Taj Dhaliwal | Saved Opportunities |
 | Trey Irizarry | Opportunity Details |
@@ -96,9 +166,11 @@ All five members contributed design diagrams and documentation for their assigne
 
 ## Project Status
 
-**Current Stage:** Integrated MVP completed for Deliverable 4. Endgame Sprint documentation and final presentation preparation for Deliverable 5.
+**Current Stage:** Deliverable 5 – Endgame Sprint.
 
-The five main application features were successfully integrated and tested during Deliverable 4.
+The five main application features were integrated during Deliverable 4. During Deliverable 5, the team continued improving the application and incorporated contextual Patriot AI assistance into Personalized Recommendations.
+
+The final implementation is available on the deliverable-5 branch.
 
 ## Future Improvements
 
@@ -109,7 +181,7 @@ Potential future improvements include:
 - More consistent layouts across the website.
 - Clearer explanations of recommendation rankings.
 - Expanded testing and error handling.
-- Contextual AI assistance, subject to implementation and testing.
+- Additional Patriot AI questions and support across other application features.
 
 ## Academic Information
 
