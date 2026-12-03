@@ -98,7 +98,7 @@ All five members contributed design diagrams and documentation for their assigne
 
 **Current Stage:** Integrated MVP completed for Deliverable 4. Endgame Sprint documentation and final presentation preparation for Deliverable 5.
 
-The main application features have been integrated and tested before.
+The five main application features were successfully integrated and tested during Deliverable 4.
 
 ## Future Improvements
 
