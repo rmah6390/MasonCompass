@@ -119,4 +119,4 @@ Potential future improvements include:
 
 ---
 
-*MasonCompass – Helping GMU students discover opportunities and plan their academic and professional futures.*
+*MasonCompass: Helping GMU students discover opportunities and plan their academic and professional futures.*
