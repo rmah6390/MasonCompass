@@ -74,13 +74,13 @@ classDiagram
 
 ## 3. Sequence Diagram
 
-The API operations are implemented in `main.py`. React-to-API calls are the intended integration path and remain unverified.
+The API operations are implemented in main.py, and the React frontend is connected to the Saved Opportunities API.
 
 ```mermaid
 sequenceDiagram
     autonumber
     actor Student
-    participant UI as React UI (integration pending)
+    participant UI as React UI
     participant API as FastAPI
     participant Service as SavedOpportunityService
     participant SavedRepo as SavedOpportunityRepository
@@ -146,7 +146,7 @@ sequenceDiagram
 
 ## 4. Layered Architecture Diagram
 
-Solid connections represent implemented backend calls. Dashed connections represent frontend wiring that still requires integration and testing.
+The diagram shows communication between the React frontend, FastAPI backend, business logic, and SQLite database.
 
 ```mermaid
 flowchart TB
@@ -170,9 +170,9 @@ flowchart TB
         SavedRepo --> SQLite
         OppRepo --> SQLite
     end
-    UI -.->|Frontend API wiring pending| GET
-    UI -.->|Frontend API wiring pending| POST
-    UI -.->|Frontend API wiring pending| DELETE
+    UI --> GET
+    UI --> POST
+    UI --> DELETE
     GET --> Service
     POST --> Service
     DELETE --> Service
