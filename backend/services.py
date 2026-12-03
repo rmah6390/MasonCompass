@@ -282,3 +282,37 @@ class SavedOpportunityService:
             "message": "Opportunity removed successfully.",
             "opportunity_id": opportunity_id
         }
+
+class PatriotAIService:
+    QUESTIONS = {
+        "fit": "Why was this opportunity recommended to me?",
+        "skills": "What skills or qualifications am I missing?",
+        "prepare": "How should I prepare to apply?",
+    }
+
+    def __init__(self, profiles, opportunities, ai):
+        self.profiles = profiles
+        self.opportunities = opportunities
+        self.ai = ai
+
+    def ask(self, student_id, opportunity_id, question):
+        if question not in self.QUESTIONS:
+            raise HTTPException(400, "Invalid question.")
+        profile = self.profiles.get(student_id)
+        if profile is None:
+            raise HTTPException(404, "Student profile not found.")
+        recommendations = RecommendationService(self.profiles, self.opportunities).recommend(student_id)
+        opportunity = next((item for item in recommendations or []
+                            if item["id"] == opportunity_id), None)
+        if opportunity is None:
+            raise HTTPException(404, "Recommendation not found.")
+        context = {
+            "student": {field: profile.get(field) for field in
+                        ("major", "year", "skills", "interests", "careerGoal")},
+            "opportunity": {field: opportunity.get(field) for field in
+                            ("title", "organization", "description", "major", "skills",
+                             "requirements", "deadline", "fit", "fitReason")}
+        }
+        context["opportunity"]["is_sample"] = opportunity.get("is_sample", opportunity.get("isSample", True))
+        text = self.QUESTIONS[question]
+        return {"question": text, "answer": self.ai.ask(context, text)}

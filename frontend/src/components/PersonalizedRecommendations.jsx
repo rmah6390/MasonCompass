@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from "react";
 import "./PersonalizedRecommendations.css";
+import PatriotAI from "./PatriotAI";
 
 const CATEGORY_OPTIONS = ["Internships", "Research", "Scholarships"];
 
@@ -54,6 +55,7 @@ export default function PersonalizedRecommendations({
 }) {
   const [query, setQuery] = useState("");
   const [localSaved, setLocalSaved] = useState([]);
+  const [aiOpportunity, setAiOpportunity] = useState(null);
   const isOriginal = variant === "original";
   const activeSaved = savedIds ?? localSaved;
   const firstName = student.firstName || student.fullName?.split(" ")[0] || "Alex";
@@ -138,7 +140,7 @@ export default function PersonalizedRecommendations({
                 <p className="mc-rec__organization">{item.organization} <span aria-hidden="true">·</span> {item.location}</p>
                 <p className="mc-rec__description">{item.fit.toLowerCase().includes("strong") ? "A strong match for your current profile." : "A chance to explore and grow your skills."}</p>
                 <div className="mc-rec__match-line"><span className="mc-rec__match-dot" aria-hidden="true" /> <strong>{item.fit.toLowerCase().includes("strong") ? "Why it matches:" : "Skill to explore:"}</strong> {item.fitReason}</div>
-                <div className="mc-rec__card-footer"><button type="button" className="mc-rec__details" onClick={() => onSelectOpportunity(item)}>View Details <ArrowIcon /></button><span className="mc-rec__detail-hint">Check full opportunity details</span></div>
+                <div className="mc-rec__card-footer"><button type="button" className="mc-rec__details" onClick={() => onSelectOpportunity(item)}>View Details <ArrowIcon /></button><button type="button" className="mc-ai__button" onClick={() => setAiOpportunity(item)}>✦ Ask Patriot AI</button></div>
               </article>
             )
           ))}
@@ -152,6 +154,7 @@ export default function PersonalizedRecommendations({
           <p className="mc-rec__disclaimer">Recommendations are ranked using a stored demo profile and sample opportunities. Always review eligibility and deadlines on the original listing.</p>
         )}
       </main>
+      {aiOpportunity && <PatriotAI opportunity={aiOpportunity} onClose={() => setAiOpportunity(null)} />}
     </div>
   );
 }

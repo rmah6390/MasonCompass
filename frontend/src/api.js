@@ -19,3 +19,9 @@ export const updateProfile = (profile) => request("/api/profile", {
 export const getSavedOpportunities = () => request("/api/saved");
 export const saveOpportunity = (opportunityId) => request(`/api/saved/${encodeURIComponent(opportunityId)}`, { method: "POST" });
 export const removeSavedOpportunity = (opportunityId) => request(`/api/saved/${encodeURIComponent(opportunityId)}`, { method: "DELETE" });
+
+export const askPatriotAI = (opportunityId, question) => request("/api/patriot-ai/ask", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ opportunity_id: opportunityId, question }),
+});

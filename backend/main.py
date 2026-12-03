@@ -1,6 +1,10 @@
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Literal
+from pydantic import BaseModel
+from patriot_ai import PatriotAIClient
+from services import PatriotAIService
 from fastapi import FastAPI, Depends, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from database import Base, engine, SessionLocal, StudentProfile, Opportunity
@@ -98,3 +102,14 @@ def remove_saved_opportunity(opportunity_id: str, session=Depends(get_session)):
     """Remove an opportunity from the student's bookmarks."""
     service = get_saved_service(session)
     return service.remove_opportunity(DEMO_STUDENT_ID, opportunity_id)
+
+class PatriotAIRequest(BaseModel):
+    opportunity_id: str
+    question: Literal["fit", "skills", "prepare"]
+
+
+@app.post("/api/patriot-ai/ask")
+def ask_patriot_ai(request: PatriotAIRequest, session=Depends(get_session)):
+    service = PatriotAIService(ProfileRepository(session),
+                               OpportunityRepository(session), PatriotAIClient())
+    return service.ask(DEMO_STUDENT_ID, request.opportunity_id, request.question)

@@ -119,3 +119,9 @@ All 25 unit tests passed locally: five profile tests, one recommendation test, t
 - [Opportunity Search and Filtering](../docs/Sadia-SearchFilter-Diagrams.md)
 - [Opportunity Details](../docs/Trey-InternshipDiscovery-Diagrams.md)
 - [Saved Opportunities](../docs/Taj-SavedOpportunities-Diagrams.md)
+
+## Patriot AI
+
+Copy `.env.example` to `.env` and enter a current API project key. The endpoint is the GMU gateway; `gpt-4o` and `2024-10-21` are initial deployment/version settings and must be verified against the project's available models. Set `PATRIOT_AI_CHAT_URL` if the project uses a different chat endpoint. Never commit `.env`.
+
+Run `python -m pip install -r requirements.txt`, then `python -m unittest test_services test_patriot_ai -v`. Start the backend as usual. The Recommendations page now includes Ask Patriot AI. A live request can also be tested in `/docs` using `POST /api/patriot-ai/ask`, with `{"opportunity_id":"ai-engineering-intern","question":"skills"}`. The unit tests mock the external API; they do not verify live access.
