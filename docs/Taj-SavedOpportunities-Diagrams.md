@@ -2,7 +2,6 @@
 
 **MasonCompass | CS 321 | Deliverable 4**  
 **Contributor:** Taj Dhaliwal  
-**Status:** Backend and frontend integrated and tested during Deliverable 4. Diagram peer approval pending confirmation.
 
 ## 1. Conceptual Class Diagram
 
