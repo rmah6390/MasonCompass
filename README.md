@@ -2,114 +2,121 @@
 
 **A Personalized Student Resource and Opportunity Discovery Platform for George Mason University**
 
-MasonCompass is a proposed web-based platform designed to help George Mason University students discover, organize, and access academic, professional, and extracurricular opportunities in one centralized location.
+**CS 321 – Software Engineering | Fall 2026**
 
 ## Project Overview
 
-George Mason University offers numerous resources through platforms such as Handshake, Mason360, university departments, student organizations, and academic programs. However, these resources are distributed across multiple independent systems, requiring students to navigate different websites and services to find relevant opportunities.
+MasonCompass is a web application designed to help George Mason University students discover and organize internships, research opportunities, and scholarships in one centralized platform.
 
-MasonCompass aims to address this challenge by providing a centralized platform where students can discover internships, research positions, scholarships, campus events, student organizations, and academic resources.
+Our team developed a working prototype that allows students to manage their profiles, receive personalized recommendations, search for opportunities, view opportunity details, and save opportunities for later.
 
-The platform will also support personalized opportunity recommendations based on students' academic backgrounds, interests, skills, and career goals.
+The current application uses a demonstration student and sample opportunity listings.
 
-## Core Features
+## Implemented Features
 
-### 1. Personalized Opportunity Discovery
-- Centralized dashboard for academic and career opportunities.
-- Personalized recommendations based on student profiles.
-- Discovery of internships, scholarships, research positions, and campus events.
-- Links to original university resources and application platforms.
+### 1. Student Profile
+Students can view, edit, and save information such as their major, skills, interests, and career goals. Profile changes are saved in the database.
 
-### 2. Opportunity Search & Filtering
-- Keyword-based opportunity searching.
-- Filters for categories, majors, interests, and deadlines.
-- Detailed opportunity descriptions and requirements.
-- Direct links to original application and registration pages.
+### 2. Personalized Recommendations
+The system recommends opportunities based on information stored in the student's profile. The backend uses rule-based matching to rank opportunities by relevance.
 
-### 3. Eligibility Checker & Pathway Planner
-- Compare student qualifications with opportunity requirements.
-- Identify missing eligibility requirements.
-- Suggest potential steps toward becoming eligible.
-- Help students connect academic progress with future opportunities.
+### 3. Opportunity Search and Filtering
+Students can browse opportunities and filter results by keyword, category, major, and location.
 
-### 4. Saved Opportunities & Deadline Tracking
-- Save opportunities for future reference.
-- Organize bookmarked internships, scholarships, and events.
-- View important application deadlines.
-- Track upcoming opportunities through a centralized interface.
+### 4. Opportunity Details
+Students can open an opportunity to view its description, requirements, organization, location, and other available details.
 
-## Proposed System Architecture
+### 5. Saved Opportunities
+Students can bookmark opportunities, access their saved list, and remove bookmarks. Saved opportunities remain stored after refreshing the page.
 
-MasonCompass follows a three-tier architectural approach separating the user interface, application logic, and database.
+## System Architecture
 
-| Layer | Proposed Technology |
+MasonCompass follows a layered software architecture that separates the user interface, business logic, and database operations.
+
+| Layer | Technology |
 |---|---|
-| Frontend | React, TypeScript, Tailwind CSS |
+| Frontend | React, JavaScript, Vite |
 | Backend | Python, FastAPI |
-| Database | PostgreSQL |
-| Recommendation System | Python-based rule matching |
-| Authentication | GMU SSO, subject to authorization |
+| Database | SQLite, SQLAlchemy |
+| Business Logic | Python services |
 | Version Control | Git and GitHub |
-| Project Management | GitHub Projects |
+| Project Management | GitHub Issues and GitHub Projects |
 
-The initial prototype will use sample or curated opportunity data. Integration with external GMU systems will depend on available APIs and necessary permissions.
+The current MVP uses SQLite as its default local database. PostgreSQL is supported through optional configuration but was not part of the verified local testing.
 
-## Development Methodology
+## Development and Testing
 
-Our team plans to use Agile development practices, incorporating:
+Our team integrated the five main components into one application.
 
-- **Feature-Driven Development (FDD):** Organizing requirements around features that provide direct value to students.
-- **Extreme Programming (XP):** Translating user stories into development functionalities and incorporating testing.
-- **Scrum:** Organizing implementation into two-week development sprints.
+During Deliverable 4, the following tests and checks were completed:
 
-### Planned Sprint Schedule
+- 25 backend unit tests passed.
+- The frontend production build passed.
+- Student Profile changes were saved and retrieved successfully.
+- Recommendations responded to saved profile information.
+- Opportunity Search and Filtering returned matching results.
+- Opportunity Details retrieved information through the backend.
+- Saved Opportunities supported bookmarking, retrieving, and removing saved items.
 
-| Sprint | Dates | Focus |
-|---|---|---|
-| Sprint 1 | Oct. 20 – Nov. 2, 2026 | Dashboard, student profiles, search and filtering |
-| Sprint 2 | Nov. 3 – Nov. 16, 2026 | Personalized recommendations |
-| Sprint 3 | Nov. 17 – Nov. 30, 2026 | Eligibility checking and pathway planning |
-| Sprint 4 | Dec. 1 – Dec. 14, 2026 | Saved opportunities, deadline tracking, and integration testing |
+These results describe the Deliverable 4 testing. The final implementation should be tested again before the Deliverable 5 presentation.
 
-**Total estimated team effort:** 95 hours, including planning, development, coordination, and testing.
+## How to Run MasonCompass
+
+Detailed installation, setup, testing, and API instructions are available in the [Backend README](backend/README.md).
+
+The backend runs locally using FastAPI, while the React frontend runs through Vite.
+
+## Design Documentation
+
+Each team member developed four diagrams documenting their assigned implementation.
+
+- [Student Profile — Ridha Mahmood](docs/Ridha-StudentProfile-Diagrams.md)
+- [Personalized Recommendations — Sanaa Karkera](docs/Sanaa-PersonalizedRecommendations-Diagrams.md)
+- [Search and Filtering — Sadia Mou](docs/Sadia-SearchFilter-Diagrams.md)
+- [Opportunity Details — Trey Irizarry](docs/Trey-InternshipDiscovery-Diagrams.md)
+- [Saved Opportunities — Taj Dhaliwal](docs/Taj-SavedOpportunities-Diagrams.md)
 
 ## GitHub Project Management
 
-Our development backlog is organized using GitHub Issues and GitHub Projects.
+The team used GitHub for version control, documentation, issue tracking, and coordination.
 
-- **Features:** Parent issues representing major user-facing capabilities.
-- **User Stories:** Sub-issues describing specific student needs.
-- **Development Functionalities:** Implementation tasks and testing requirements.
-- **Sprint Planning:** Two-week iterations with assigned responsibilities and estimated effort.
-- **Progress Tracking:** Todo, In Progress, and Done.
-
-**[View MasonCompass Scrum Development Project](https://github.com/users/rmah6390/projects/4/views/4)**
+[View MasonCompass Scrum Development Project](https://github.com/users/rmah6390/projects/4/views/4)
 
 ## Development Team
 
-| Team Member | Project Responsibilities |
+| Team Member | Main Implementation Contributions |
 |---|---|
-| Ridha Mahmood | Team Leader, Backend Development & Recommendations |
-| Sanaa Karkera | Scrum Project Management, Search & Filtering |
-| Sadia Mou | Student Profiles, Saved Opportunities & Testing |
-| Taj Dhaliwal | Database, Eligibility Checking & Pathway Planning |
-| Trey Irizarry | Frontend Development & Dashboard Interface |
+| Ridha Mahmood | Student Profile, backend and database integration, frontend integration, testing |
+| Sanaa Karkera | Personalized Recommendations, backend and database collaboration, project coordination |
+| Sadia Rahman Mou | Opportunity Search and Filtering |
+| Taj Dhaliwal | Saved Opportunities |
+| Trey Irizarry | Opportunity Details |
+
+All five members contributed design diagrams and documentation for their assigned work.
 
 ## Project Status
 
-**Current Stage:** Requirements Engineering and MVP Planning
+**Current Stage:** Integrated MVP completed for Deliverable 4. Endgame Sprint documentation and final presentation preparation for Deliverable 5.
 
-This repository contains the initial project requirements, user stories, feature backlog, development tasks, and Scrum sprint plan.
+The main application features have been integrated and tested before.
 
-The implementation described in this README represents planned functionality. Features will be developed and tested incrementally throughout the project.
+## Future Improvements
+
+Potential future improvements include:
+
+- Real GMU student authentication.
+- Integration with live internship, scholarship, and research listings.
+- More consistent layouts across the website.
+- Clearer explanations of recommendation rankings.
+- Expanded testing and error handling.
+- Contextual AI assistance, subject to implementation and testing.
 
 ## Academic Information
 
 **Course:** CS 321 – Software Engineering  
 **Institution:** George Mason University  
-**Semester:** Fall 2026  
-**Instructor:** Dr. David I. Sumudio
+**Semester:** Fall 2026
 
 ---
 
-*MasonCompass - Helping GMU students discover opportunities and navigate their academic and professional goals.*
+*MasonCompass – Helping GMU students discover opportunities and plan their academic and professional futures.*
