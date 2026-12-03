@@ -182,7 +182,7 @@ flowchart TD
     style UI fill:#E8F5E9,stroke:#006633,stroke-width:2px,color:#006633
     style APP fill:#FFF8DB,stroke:#E5B82E,stroke-width:2px,color:#172B20
     style DATA fill:#E8F0FE,stroke:#1D4ED8,stroke-width:2px,color:#1D4ED8
-
+```
 ## Testing and Peer Review
 
 - The Personalized Recommendations functionality was tested during Deliverable 4.
@@ -190,4 +190,3 @@ flowchart TD
 - Ridha requested that ProfileService be included in the sequence and layered architecture diagrams.
 - Sanaa updated the diagrams to address this feedback.
 - **Peer approval:** Approved by Ridha Mahmood on November 12, 2026 ([GitHub Issue #8](https://github.com/rmah6390/MasonCompass/issues/8#issuecomment-6842253897)).
-```
