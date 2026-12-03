@@ -117,3 +117,5 @@ All 25 unit tests passed locally: five profile tests, one recommendation test, t
 - [Student Profile](../docs/Ridha-StudentProfile-Diagrams.md)
 - [Personalized Recommendations](../docs/Sanaa-PersonalizedRecommendations-Diagrams.md)
 - [Opportunity Search and Filtering](../docs/Sadia-SearchFilter-Diagrams.md)
+- [Opportunity Details](../docs/Trey-InternshipDiscovery-Diagrams.md)
+- [Saved Opportunities](../docs/Taj-SavedOpportunities-Diagrams.md)
