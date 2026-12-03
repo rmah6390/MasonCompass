@@ -188,3 +188,4 @@ flowchart TB
 - Removing a nonexistent bookmark returns HTTP 404.
 - The React Saved page is connected to the backend API, allowing students to save, view, and remove bookmarked opportunities. Bookmarks persist after refreshing the page.
 - The Saved Opportunities functionality was integrated and tested during Deliverable 4. Eight unit tests passed, and the save, retrieve, and remove operations were verified using the application. Peer review of these design diagrams should be documented separately once confirmed.
+- Peer Review: Reviewed by Trey Irizarry (12/2/26) 
