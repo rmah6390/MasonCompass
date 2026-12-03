@@ -2,7 +2,7 @@
 
 **MasonCompass | CS 321 | Deliverable 4**  
 **Contributor:** Taj Dhaliwal  
-**Status:** Backend code implemented and shared for integration; runtime testing, frontend API wiring, and peer review pending.
+**Status:** Backend and frontend integrated and tested during Deliverable 4. Diagram peer approval pending confirmation.
 
 ## 1. Conceptual Class Diagram
 
@@ -186,5 +186,5 @@ flowchart TB
 - Saving checks whether an opportunity exists and whether it has already been bookmarked.
 - Listing retrieves the current opportunity data for each saved ID, skipping records whose opportunities are no longer present.
 - Removing a nonexistent bookmark returns HTTP 404.
-- The existing React Saved page still needs to call these endpoints for bookmarks to persist across refreshes.
-- The implementation has not yet been runtime-tested or peer-reviewed; the diagrams describe the submitted backend code and intended frontend integration.
+- The React Saved page is connected to the backend API, allowing students to save, view, and remove bookmarked opportunities. Bookmarks persist after refreshing the page.
+- The Saved Opportunities functionality was integrated and tested during Deliverable 4. Eight unit tests passed, and the save, retrieve, and remove operations were verified using the application. Peer review of these design diagrams should be documented separately once confirmed.
